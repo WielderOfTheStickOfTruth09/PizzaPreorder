@@ -1,224 +1,1033 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#064b87">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BC Pizza Pre-Order</title>
+<meta name="description" content="Order pizza slices ahead and pick them up at Bellevue College Cafeteria C. Concept prototype.">
+<meta name="theme-color" content="#064b87">
+<link rel="preload" as="image" href="img/cheese.webp" type="image/webp">
+<link rel="preload" as="image" href="img/pepperoni.webp" type="image/webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 94 L18 20 A80 80 0 0 1 82 20 Z' fill='%23f6c94c' stroke='%23d0892f' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='42' cy='40' r='9' fill='%23c3331f'/%3E%3Ccircle cx='58' cy='60' r='7' fill='%23c3331f'/%3E%3C/svg%3E">
 <style>
-:root{--blue:#064b87;--blue2:#0b5da5;--ink:#101820;--muted:#626b75;--line:#d7dce2;--bg:#f5f7fa;--white:#fff}
+:root{
+  --navy:#064b87; --navy-2:#0b5da5; --navy-deep:#04305a;
+  --sauce:#d8432a; --cheese:#f6c94c; --basil:#3d8b4f;
+  --ink:#101820; --muted:#5d6773; --line:#d7dce2; --bg:#e9f0f7; --paper:#fff; --focus:#f2b544;
+  --display:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --spring:linear(0, 0.08 4%, 0.3 9%, 0.62 15%, 0.88 21%, 1.04 27%, 1.1 32%, 1.09 37%, 1.04 43%, 0.995 50%, 0.98 56%, 0.99 63%, 1.003 72%, 1.004 80%, 1);
+  --out:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-button,input,select{font:inherit}
-.app{max-width:760px;min-height:100vh;margin:0 auto;background:#fff;padding:26px 24px 150px;box-shadow:0 0 36px #10243a0c}
-header{text-align:center;padding:4px 0 26px}
-.brand{display:inline-flex;align-items:center;gap:12px;color:var(--blue)}
-.brand-mark{width:54px;height:54px;border:4px solid #aeb8c3;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-weight:800;font-size:43px;line-height:1;color:var(--blue);background:#fff}
-.brand-name{font-family:Georgia,serif;font-weight:700;letter-spacing:5px;font-size:19px;line-height:1.45;text-align:left}
-.brand-name span{display:block;letter-spacing:7px;font-size:15px}
-.eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);font-weight:800;margin:8px 0 4px}
-h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}
-.subhead{color:var(--muted);margin:0;font-size:15px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+#ambient{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+#fly-layer{position:fixed;inset:0;z-index:70;pointer-events:none}
+.flyer{position:absolute;will-change:transform}
+.flyer svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 12px rgba(60,30,5,.28))}
+
+/* ---------- layout ---------- */
+.app{position:relative;z-index:1;display:grid;gap:22px;padding:0 16px 130px;max-width:640px;margin:0 auto}
+
+/* ---------- hero (navy) ---------- */
+.hero{position:relative;color:#fff;background:var(--navy);margin:0 -16px;padding:18px 20px 26px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:11px}
+.brand-mark{width:46px;height:46px;border:3px solid #aeb8c3;border-radius:50%;display:grid;place-items:center;font:800 36px/1 Georgia,"Times New Roman",serif;color:var(--navy);background:#fff;flex:none}
+.brand-name{font:700 16px/1.35 Georgia,"Times New Roman",serif;letter-spacing:4px}
+.brand-name span{display:block;font-size:12.5px;letter-spacing:6px}
+.place{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:600;white-space:nowrap}
+.place svg{width:15px;height:15px}
+.headline{margin:26px 0 10px;font-family:var(--display);font-weight:700;font-stretch:condensed;font-size:clamp(46px,13vw,72px);line-height:.92;letter-spacing:-.01em}
+.hl-line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hl-line>span{display:inline-block}
+.subhead{margin:0;color:#c9dcf0;font-size:17px;max-width:30ch}
+.pie-stage{position:relative;display:grid;place-items:center;margin:22px auto 4px;width:min(72vw,300px)}
+.pie-wrap{position:relative;width:100%;aspect-ratio:1}
+.glow{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,181,68,.34),rgba(242,181,68,.1) 58%,transparent);animation:glow 5s ease-in-out infinite;pointer-events:none;z-index:-1}
+@keyframes glow{50%{opacity:.55;transform:scale(.92)}}
+.steam{position:absolute;left:50%;top:-17%;width:46%;translate:-50% 0;overflow:visible;pointer-events:none}
+.steam path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 3.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.2s}
+.steam path:nth-child(3){animation-delay:2.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(16px) scaleY(.7)}35%{opacity:.5}100%{opacity:0;transform:translateY(-18px) scaleY(1.15)}}
+.pie{display:block;width:100%;height:100%;overflow:visible}
+.spin,.wfill,.badge-in{transform-box:view-box;transform-origin:0 0}
+.pie .tray{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.22);stroke-width:3}
+.pie .tray-inner{fill:rgba(255,255,255,.04)}
+.pie .slot{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.32);stroke-width:1.5;stroke-dasharray:5 5}
+.pie.mini .tray{fill:#fff;stroke:none}
+.pie.mini .tray-inner{fill:#eaf0f6}
+.pie.mini .slot{fill:none;stroke:rgba(6,75,135,.22);stroke-width:5;stroke-dasharray:none}
+.badge-in circle{fill:var(--sauce);stroke:#fff;stroke-width:4}
+.badge-in text{fill:#fff;font-family:var(--display);font-weight:700}
+.pie-caption{margin:6px 0 0;text-align:center;color:#c9dcf0;font-size:15px;min-height:1.45em}
+.pie-summary{display:none}
+.pill{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--sauce);color:#fff;font-size:13px;font-weight:700;line-height:1}
+.pill[hidden]{display:none}
+
+/* ---------- order column ---------- */
+.order{position:relative;z-index:1;display:grid;gap:16px;align-content:start}
+.col-title{margin:6px 2px -2px;font:700 30px/1 var(--display);font-stretch:condensed;color:var(--navy)}
 .menu{display:grid;gap:14px}
-.item{display:grid;grid-template-columns: minmax(112px, 38%) 1fr;gap:18px;padding:12px;border:1.5px solid var(--line);border-radius:20px;align-items:center}
-.pizza-art{aspect-ratio:1/1;border-radius:15px;overflow:hidden;background:radial-gradient(circle at 50% 48%,#f4e8d8,#e8e0d7 72%);display:grid;place-items:center}
-.pizza-art svg{width:100%;height:100%;display:block}
-.details h2{font-size:clamp(20px,3.7vw,25px);margin:0 0 5px}
-.desc{color:var(--muted);font-size:15px;line-height:1.35;margin:0 0 13px}
-.price{font-size:clamp(19px,3.8vw,24px);font-weight:800;margin:0 0 13px}
-.controls{display:flex;align-items:center;gap:12px}
-.qty{display:inline-flex;align-items:center;background:var(--blue);color:white;border-radius:999px;overflow:hidden;height:42px}
-.qty button{border:0;background:transparent;color:white;width:48px;height:42px;font-size:27px;cursor:pointer}
-.qty button:focus-visible,.add:focus-visible,.review:focus-visible,select:focus-visible{outline:3px solid #f2b544;outline-offset:3px}
-.qty span{min-width:38px;text-align:center;font-size:19px;font-weight:750}
-.add{border:0;border-radius:50%;width:43px;height:43px;background:var(--blue);color:#fff;font-size:27px;line-height:1;cursor:pointer}
-.add:hover,.qty button:hover{background:var(--blue2)}
-.qty-note{font-size:13px;color:var(--muted)}
-.pickup{margin-top:24px;padding:18px;border-radius:18px;background:#f5f8fb;border:1px solid #e1e7ed}
-.pickup h3{margin:0 0 5px;font-size:18px}
-.pickup p{margin:0 0 13px;color:var(--muted);font-size:14px}
-.pickup-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pickup label{font-weight:700;font-size:14px}
-select{border:1px solid #c8d1dc;background:#fff;border-radius:10px;padding:10px 35px 10px 12px;color:var(--ink);min-width:170px}
-.bottom{position:fixed;left:0;right:0;bottom:0;padding:14px 18px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#ffffff00,#ffffff 20%);pointer-events:none}
-.bottom-inner{pointer-events:auto;max-width:712px;margin:0 auto;background:var(--blue);color:#fff;border-radius:22px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 26px #063d7030}
-.summary-copy{min-width:0}
-.review{border:0;background:transparent;color:#fff;padding:0;text-align:left;font-weight:800;font-size:19px;cursor:pointer}
-.summary-meta{font-size:14px;line-height:1.45;color:#e7f1fb;margin-top:2px}
-.total{font-size:25px;font-weight:850;white-space:nowrap}
-.modal-backdrop{position:fixed;inset:0;background:#071a2c80;display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:5}
-.modal-backdrop.open{display:flex}
-.modal{background:#fff;width:min(100%,520px);border-radius:24px;padding:22px;box-shadow:0 18px 60px #0003;max-height:85vh;overflow:auto}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.modal h2{margin:0;font-size:23px}
-.close{border:0;background:#eef2f6;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
-.order-lines{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
-.order-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
-.order-total{font-size:20px;font-weight:850;display:flex;justify-content:space-between}
+.item{display:grid;grid-template-columns:clamp(110px,34%,168px) 1fr;gap:16px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:28px;padding:12px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--spring),border-color .3s,box-shadow .3s}
+.item.tilting{transition:transform .12s ease-out,border-color .3s,box-shadow .3s;box-shadow:0 18px 40px rgba(6,40,80,.13)}
+.item.in-order{border-color:rgba(6,75,135,.5)}
+.art{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.item[data-key=cheese] .art{background:radial-gradient(circle at 50% 58%,#fff7dc,#fbe1a0)}
+.item[data-key=pepperoni] .art{background:radial-gradient(circle at 50% 58%,#fff1ec,#f7cbbf)}
+.art-inner{width:94%;height:94%;transform:translate(var(--px,0px),var(--py,0px));transition:transform .7s var(--spring)}
+.tilting .art-inner{transition:transform .12s ease-out}
+.art svg{width:100%;height:100%;display:block;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 10px 9px rgba(120,60,10,.22))}
+.item[data-key=pepperoni] .art svg{animation-delay:-1.8s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.details{min-width:0}
+.details h3{margin:0 0 4px;font:700 32px/1 var(--display);font-stretch:condensed}
+.desc{margin:0 0 8px;color:var(--muted);font-size:15px;line-height:1.35}
+.price{margin:0 0 12px;font-weight:800;font-size:21px}
+.price span{font-weight:500;font-size:14px;color:var(--muted)}
+.stepper{display:inline-flex;align-items:center;height:48px;border-radius:999px;background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(6,75,135,.25);overflow:hidden}
+.step{border:0;background:transparent;color:#fff;height:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,padding .45s var(--spring)}
+.step:hover{background:var(--navy-2)}
+.step:active{background:var(--navy-deep)}
+.minus{width:0;padding:0;opacity:0;font-size:26px;line-height:1;overflow:hidden;transition:width .5s var(--spring),opacity .2s,background .2s}
+.minus:disabled{cursor:default}
+.count{display:inline-block;width:0;height:30px;overflow:hidden;opacity:0;text-align:center;font:700 22px/30px var(--display);transition:width .5s var(--spring),opacity .2s}
+.count-num{display:inline-block}
+.plus{min-width:48px;padding:0 20px 0 15px;gap:7px;font-weight:700;font-size:16px}
+.plus-ic{font-size:27px;line-height:1;font-weight:400;margin-top:-2px}
+.plus-label{max-width:60px;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--spring),opacity .2s}
+.has-qty .minus{width:48px;opacity:1}
+.has-qty .count{width:34px;opacity:1}
+.has-qty .plus{padding:0 12px}
+.has-qty .plus-label{max-width:0;opacity:0}
+.subtotal{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .45s var(--out),opacity .3s,margin .45s var(--out)}
+.subtotal>span{min-height:0;overflow:hidden;font-size:14px;font-weight:600;color:var(--navy)}
+.in-order .subtotal{grid-template-rows:1fr;opacity:1;margin-top:10px}
+
+.pickup{background:var(--paper);border:1.5px solid var(--line);border-radius:28px;padding:20px}
+.pickup h2{margin:0 0 4px;font:700 26px/1.05 var(--display);font-stretch:condensed}
+.pickup>p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.chips{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px;border-radius:20px;background:#edf2f7}
+.chip{position:relative;z-index:1;display:grid;justify-items:center;gap:0;border:0;background:transparent;border-radius:14px;padding:9px 2px 8px;cursor:pointer;color:var(--ink);transition:color .25s}
+.chip:hover{color:var(--navy)}
+.chip .t{display:inline-block;font:700 22px/1.05 var(--display);font-stretch:condensed}
+.chip .ap{font-size:11.5px;color:var(--muted);transition:color .25s}
+.chip[aria-checked=true]{color:#fff}
+.chip[aria-checked=true] .ap{color:#cfe2f5}
+.glider{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:14px;background:var(--navy);box-shadow:0 8px 18px rgba(6,75,135,.3);transition:transform .6s var(--spring),width .6s var(--spring)}
+.glider.instant{transition:none}
+.pickup-note{margin:12px 2px 0;font-size:14.5px;color:var(--muted)}
+.pickup-note b{display:inline-block;color:var(--navy)}
+.foot{text-align:center;font-size:13px;color:var(--muted);padding:6px 0 0}
+.credit{font-size:12px}
+.credit a{color:inherit}
+.pie:not(.mini) .wfill{filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+
+/* ---------- mobile cart bar ---------- */
+.cartbar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(233,240,247,0),var(--bg) 38%);pointer-events:none}
+.cartbar{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:620px;margin:0 auto;border:0;border-radius:24px;background:var(--navy);color:#fff;padding:9px 18px 9px 9px;text-align:left;cursor:pointer;box-shadow:0 14px 32px rgba(4,48,90,.35)}
+.cartbar .pie{width:54px;height:54px;flex:none}
+.cart-copy{flex:1;min-width:0;display:grid}
+.cart-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.cart-meta{font-size:13px;color:#d4e5f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-total{font:700 28px/1 var(--display);white-space:nowrap}
+
+/* ---------- review sheet ---------- */
+.backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:rgba(3,26,48,.55);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .4s}
+.backdrop.open{opacity:1;visibility:visible;transition:opacity .3s ease}
+.sheet{position:relative;width:min(100%,520px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:30px;padding:10px 22px 22px;transform:translateY(108%);transition:transform .38s cubic-bezier(.5,0,.75,0);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.backdrop.open .sheet{transform:none;transition:transform .8s var(--spring)}
+.sheet-grip{width:44px;height:5px;border-radius:9px;background:#d7dce2;margin:2px auto 10px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-head h2{margin:0;font:700 30px/1 var(--display);font-stretch:condensed}
+.close{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#eef2f6;font-size:24px;line-height:1;cursor:pointer;transition:transform .5s var(--spring),background .2s}
+.close:hover{transform:rotate(90deg);background:#e1e8ef}
+.lines{margin:14px 0;padding:4px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.line{display:flex;align-items:center;gap:12px;padding:8px 0}
+.line-art{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff4d6}
+.line-art.pep{background:#fde6df}
+.line-art.when{background:#e6eff8;color:var(--navy)}
+.line-art svg{width:76%;height:76%}
+.line-name{flex:1}
+.order-total{display:flex;justify-content:space-between;margin:4px 0 6px;font:700 26px/1.1 var(--display)}
 .field{display:grid;gap:6px;margin:14px 0}
-.field label{font-size:14px;font-weight:700}
-.field input{width:100%;border:1px solid #c8d1dc;border-radius:10px;padding:12px}
-.confirm{width:100%;border:0;background:var(--blue);color:white;font-weight:800;padding:14px;border-radius:12px;margin-top:8px;cursor:pointer}
-.confirm:disabled{opacity:.45;cursor:not-allowed}
-.empty{color:var(--muted);text-align:center;padding:18px}
-.success{text-align:center;padding:22px 8px}
-.success .check{width:58px;height:58px;background:#e5f5eb;color:#178348;border-radius:50%;display:grid;place-items:center;font-size:32px;margin:0 auto 14px}
-.success p{color:var(--muted);line-height:1.5}
-footer{text-align:center;color:#8a929b;font-size:12px;margin:28px 0 0}
-@media(min-width:700px){.app{margin:24px auto;min-height:calc(100vh - 48px);border-radius:24px;padding:34px 38px 160px}.item{grid-template-columns:220px 1fr;gap:22px;padding:14px}.desc{font-size:16px}}
-@media(max-width:420px){.app{padding:18px 14px 145px}.brand-mark{width:46px;height:46px;font-size:36px}.brand-name{font-size:16px;letter-spacing:4px}.brand-name span{font-size:13px;letter-spacing:5px}.item{grid-template-columns:112px 1fr;gap:12px;padding:9px;border-radius:16px}.desc{font-size:13px;margin-bottom:9px}.price{font-size:18px;margin-bottom:9px}.qty{height:38px}.qty button{width:38px;height:38px}.qty span{min-width:28px}.add{width:39px;height:39px}.bottom{padding-left:10px;padding-right:10px}.bottom-inner{padding:13px 14px;border-radius:18px}.review{font-size:16px}.summary-meta{font-size:12px}.total{font-size:21px}}
+.field label{font-weight:700;font-size:14px}
+.field input{width:100%;border:1.5px solid #c8d1dc;border-radius:14px;padding:13px 14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(6,75,135,.16)}
+.field input.invalid{border-color:#c62f1e;box-shadow:0 0 0 4px rgba(198,47,30,.14)}
+.field-error{margin:0;color:#b3261e;font-size:13.5px;font-weight:600}
+.btn-primary{position:relative;overflow:hidden;display:block;width:100%;margin-top:6px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:16px;cursor:pointer;transition:transform .15s,background .2s}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary .bar{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#d8632b,#c2391f)}
+.btn-primary .label{position:relative}
+.btn-primary.sending{cursor:progress}
+.btn-primary.sending .bar{animation:fillbar 1.35s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fillbar{to{transform:scaleX(1)}}
+.fineprint{margin:12px 0 0;text-align:center;font-size:12px;color:#737d87}
+.empty{padding:16px 6px 4px;text-align:center;color:var(--muted)}
+.empty svg{display:block;width:120px;height:120px;margin:0 auto 8px}
+.empty p{margin:0 0 14px}
+
+.success{padding:4px 0 0;text-align:center}
+.check{display:block;width:72px;height:72px;margin:6px auto 10px}
+.check circle{fill:#e8f1fa;stroke:var(--navy);stroke-width:3;stroke-dasharray:183;stroke-dashoffset:183;animation:draw .6s var(--out) forwards}
+.check path{fill:none;stroke:var(--navy);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .45s var(--out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success-title{margin:0 0 6px;font:700 30px/1.05 var(--display);font-stretch:condensed;overflow-wrap:anywhere}
+.success-sub{margin:0 0 16px;color:var(--muted)}
+.printer{position:relative;width:min(100%,330px);margin:0 auto 16px}
+.printer-slot{position:relative;z-index:2;height:16px;border-radius:10px;background:linear-gradient(#1d2a38,#0d1620);box-shadow:inset 0 -3px 0 rgba(255,255,255,.08)}
+.ticket-clip{overflow:hidden;margin:-8px 12px 0;padding-bottom:12px}
+.ticket{position:relative;padding:18px 16px 14px;background:#fffdf7;color:#1c232b;font-family:var(--mono);font-size:13.5px;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.08);transform:translateY(-104%);animation:print 1.9s .55s forwards}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 7px 10px,transparent 6px,#fffdf7 6.5px) 0 0/14px 10px repeat-x}
+@keyframes print{0%{transform:translateY(-104%)}18%{transform:translateY(-80%)}26%{transform:translateY(-80%)}44%{transform:translateY(-53%)}52%{transform:translateY(-53%)}70%{transform:translateY(-25%)}78%{transform:translateY(-25%)}100%{transform:translateY(0)}}
+.t-head{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.t-sub{margin-top:2px;color:#6b737c;font-size:12px}
+.t-rule{margin:10px 0;border-top:1.5px dashed #c9cfd6}
+.t-row{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.t-total{font-weight:700}
+.t-name{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-count{text-align:center;font-weight:700;font-size:15px;color:var(--navy)}
+.t-foot{margin-top:6px;text-align:center;color:#6b737c;font-size:11.5px}
+
+/* ---------- wide screens / projector ---------- */
+@media (min-width:700px){
+  .backdrop{align-items:center}
+  .sheet{padding:16px 28px 28px}
+  .sheet-grip{display:none}
+}
+@media (min-width:1000px){
+  .app{max-width:1320px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start;padding:16px 40px 40px 16px}
+  .hero{position:sticky;top:16px;height:calc(100vh - 32px);min-height:600px;margin:0;border-radius:34px;padding:30px 40px 28px;display:flex;flex-direction:column}
+  .headline{margin-top:clamp(18px,4vh,44px);font-size:clamp(56px,5.4vw,92px)}
+  .pie-stage{flex:1 1 auto;min-height:0;width:100%;margin:18px 0 0}
+  .pie-wrap{width:auto;height:100%;max-height:440px;max-width:100%}
+  .pie-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:14px 14px 14px 22px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+  .ps-total{font:700 40px/1 var(--display)}
+  .ps-meta{margin-top:4px;color:#c9dcf0;font-size:14px}
+  .ps-review{display:inline-flex;align-items:center;gap:10px;flex:none;border:0;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;padding:14px 22px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+  .ps-review:hover{background:var(--focus);color:var(--ink)}
+  .ps-review:active{transform:scale(.97)}
+  .order{padding-top:30px}
+  .col-title{font-size:38px}
+  .cartbar-wrap{display:none}
+}
+@media (max-width:420px){
+  .item{grid-template-columns:104px 1fr;gap:12px}
+  .details h3{font-size:28px}
+  .brand-name{font-size:14px;letter-spacing:3px}
+  .brand-name span{font-size:11px;letter-spacing:5px}
+  .chips{gap:4px;padding:5px}
+  .glider{top:5px;bottom:5px}
+  .chip .t{font-size:19px}
+}
+
+/* ---------- reduced motion ---------- */
+.calm *,.calm *::before,.calm *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
 </style>
 </head>
 <body>
-<main class="app">
-<header>
-  <div class="brand" aria-label="Bellevue College">
-    <div class="brand-mark">B</div>
-    <div class="brand-name">BELLEVUE<span>COLLEGE</span></div>
-  </div>
-  <div class="eyebrow">Campus dining · Cafeteria C</div>
-  <h1>Pizza, ready when you are.</h1>
-  <p class="subhead">Order your slices ahead and pick them up on campus.</p>
-</header>
 
-<section class="menu" aria-label="Pizza menu">
-  <article class="item">
-    <div class="pizza-art" aria-hidden="true">
-      <svg viewBox="0 0 240 240">
-        <defs><linearGradient id="crust1" x2="0" y2="1"><stop stop-color="#e9a34c"/><stop offset="1" stop-color="#b85d21"/></linearGradient><linearGradient id="cheese1" x2="0.3" y2="1"><stop stop-color="#ffe8a0"/><stop offset="1" stop-color="#f3bd58"/></linearGradient></defs>
-        <path d="M22 40 Q120 -2 218 40 L130 218 Q121 232 111 216Z" fill="url(#crust1)" stroke="#9e4c1c" stroke-width="3"/>
-        <path d="M34 43 Q120 12 206 43 L128 202 Q121 215 114 202Z" fill="url(#cheese1)"/>
-        <path d="M39 45 Q120 18 201 45" fill="none" stroke="#f8d07a" stroke-width="8" stroke-linecap="round"/>
-        <g fill="#d75c2d" opacity=".9"><circle cx="75" cy="60" r="5"/><circle cx="117" cy="48" r="4"/><circle cx="164" cy="60" r="5"/><circle cx="91" cy="100" r="4"/><circle cx="147" cy="105" r="5"/><circle cx="119" cy="145" r="4"/><circle cx="137" cy="177" r="3"/><circle cx="65" cy="78" r="3"/></g>
-        <g fill="#fff3c8" opacity=".8"><circle cx="100" cy="75" r="6"/><circle cx="158" cy="84" r="5"/><circle cx="111" cy="119" r="5"/><circle cx="139" cy="135" r="4"/></g>
-      </svg>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- One 45° slice of a pie centred at 0,0 with radius 100, tip at the centre, crust at the top. -->
+    <clipPath id="wedge-clip"><path d="M0 0 L-38.27 -92.39 A100 100 0 0 1 38.27 -92.39 Z"/></clipPath>
+    <!-- Single photo slices for the menu cards, flying slices and review list. -->
+    <g id="slice-cheese"><g clip-path="url(#wedge-clip)"><image href="img/cheese.webp" x="-100" y="-100" width="200" height="200" transform="rotate(-90)"/></g></g>
+    <g id="slice-pepperoni"><g clip-path="url(#wedge-clip)"><image href="img/pepperoni.webp" x="-100" y="-100" width="200" height="200" transform="rotate(-135)"/></g></g>
+  </defs>
+</svg>
+
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<div class="app" id="app">
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-top intro-fade">
+      <div class="brand" role="img" aria-label="Bellevue College">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-name" aria-hidden="true">BELLEVUE<span>COLLEGE</span></span>
+      </div>
+      <span class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Cafeteria C</span>
     </div>
-    <div class="details">
-      <h2>Cheese</h2>
-      <p class="desc">Tomato sauce, mozzarella</p>
-      <p class="price">$4.00 <span style="font-size:.78em;font-weight:650">/ slice</span></p>
-      <div class="controls">
-        <div class="qty" id="cheese-qty" hidden>
-          <button type="button" aria-label="Remove one cheese slice" onclick="changeQty('cheese',-1)">−</button>
-          <span id="cheese-count">0</span>
-          <button type="button" aria-label="Add one cheese slice" onclick="changeQty('cheese',1)">+</button>
-        </div>
-        <button class="add" id="cheese-add" type="button" aria-label="Add cheese slice" onclick="changeQty('cheese',1)">+</button>
+    <h1 class="headline" id="headline"><span class="hl-line"><span>Pizza, ready</span></span> <span class="hl-line"><span>when you are.</span></span></h1>
+    <p class="subhead intro-fade">Order your slices ahead and pick them up on campus.</p>
+    <div class="pie-stage">
+      <div class="pie-wrap">
+        <div class="glow" aria-hidden="true"></div>
+        <svg class="steam" viewBox="0 0 200 80" aria-hidden="true"><path d="M60 78c-10-12 10-20 0-34s8-22 0-36"/><path d="M100 78c-10-12 10-20 0-34s8-22 0-36"/><path d="M140 78c-10-12 10-20 0-34s8-22 0-36"/></svg>
+        <svg id="hero-pie" class="pie" viewBox="-125 -125 250 250" aria-hidden="true"></svg>
       </div>
     </div>
-  </article>
-
-  <article class="item">
-    <div class="pizza-art" aria-hidden="true">
-      <svg viewBox="0 0 240 240">
-        <defs><linearGradient id="crust2" x2="0" y2="1"><stop stop-color="#e9a34c"/><stop offset="1" stop-color="#b85d21"/></linearGradient><linearGradient id="cheese2" x2="0.3" y2="1"><stop stop-color="#ffe8a0"/><stop offset="1" stop-color="#f3bd58"/></linearGradient></defs>
-        <path d="M22 40 Q120 -2 218 40 L130 218 Q121 232 111 216Z" fill="url(#crust2)" stroke="#9e4c1c" stroke-width="3"/>
-        <path d="M34 43 Q120 12 206 43 L128 202 Q121 215 114 202Z" fill="url(#cheese2)"/>
-        <path d="M39 45 Q120 18 201 45" fill="none" stroke="#f8d07a" stroke-width="8" stroke-linecap="round"/>
-        <g fill="#b63d22" stroke="#8e2919" stroke-width="3"><circle cx="76" cy="65" r="18"/><circle cx="153" cy="66" r="18"/><circle cx="112" cy="111" r="18"/><circle cx="164" cy="130" r="17"/><circle cx="94" cy="160" r="16"/><circle cx="132" cy="185" r="12"/></g>
-        <g fill="#e77a4b"><circle cx="70" cy="59" r="5"/><circle cx="147" cy="60" r="5"/><circle cx="106" cy="105" r="5"/><circle cx="158" cy="124" r="5"/><circle cx="89" cy="154" r="4"/></g>
-      </svg>
-    </div>
-    <div class="details">
-      <h2>Pepperoni</h2>
-      <p class="desc">Tomato sauce, mozzarella, pepperoni</p>
-      <p class="price">$4.50 <span style="font-size:.78em;font-weight:650">/ slice</span></p>
-      <div class="controls">
-        <div class="qty" id="pepperoni-qty" hidden>
-          <button type="button" aria-label="Remove one pepperoni slice" onclick="changeQty('pepperoni',-1)">−</button>
-          <span id="pepperoni-count">0</span>
-          <button type="button" aria-label="Add one pepperoni slice" onclick="changeQty('pepperoni',1)">+</button>
-        </div>
-        <button class="add" id="pepperoni-add" type="button" aria-label="Add pepperoni slice" onclick="changeQty('pepperoni',1)">+</button>
+    <p class="pie-caption" id="pie-caption">Add slices and watch your pie fill up.</p>
+    <div class="pie-summary intro-fade">
+      <div>
+        <div class="ps-total" data-total>$0.00</div>
+        <div class="ps-meta" data-meta>Add a slice to start</div>
       </div>
+      <button class="ps-review" type="button" data-review><span data-title>Review order</span><span class="pill" data-count hidden>0</span></button>
     </div>
-  </article>
-</section>
+  </section>
 
-<section class="pickup">
-  <h3>Choose your pickup time</h3>
-  <p>Pick a time that works for your campus schedule.</p>
-  <div class="pickup-row">
-    <label for="pickup-time">Pickup at</label>
-    <select id="pickup-time">
-      <option>12:35 PM</option><option>12:45 PM</option><option>12:55 PM</option><option>1:05 PM</option><option>1:15 PM</option>
-    </select>
-  </div>
-</section>
-<footer>Concept prototype · Bellevue College Cafeteria C</footer>
-</main>
-
-<div class="bottom">
-  <div class="bottom-inner">
-    <div class="summary-copy">
-      <button class="review" type="button" onclick="openReview()">Review order (<span id="total-count">0</span> slices)</button>
-      <div class="summary-meta">Cafeteria C<br>Earliest pickup: 12:35 PM</div>
+  <main class="order">
+    <h2 class="col-title deal">Pick your slices</h2>
+    <div class="menu">
+      <article class="item deal" data-key="cheese">
+        <div class="art"><div class="art-inner"><svg viewBox="-40 -102 80 104" aria-hidden="true"><use href="#slice-cheese"/></svg></div></div>
+        <div class="details">
+          <h3>Cheese</h3>
+          <p class="desc">Tomato sauce, mozzarella</p>
+          <p class="price">$4.00 <span>/ slice</span></p>
+          <div class="stepper">
+            <button class="step minus" type="button" aria-label="Remove a cheese slice" disabled>&minus;</button>
+            <span class="count" aria-hidden="true"><span class="count-num">0</span></span>
+            <button class="step plus" type="button" aria-label="Add a cheese slice"><span class="plus-ic" aria-hidden="true">+</span><span class="plus-label">Add</span></button>
+          </div>
+          <div class="subtotal"><span></span></div>
+        </div>
+      </article>
+      <article class="item deal" data-key="pepperoni">
+        <div class="art"><div class="art-inner"><svg viewBox="-40 -102 80 104" aria-hidden="true"><use href="#slice-pepperoni"/></svg></div></div>
+        <div class="details">
+          <h3>Pepperoni</h3>
+          <p class="desc">Tomato sauce, mozzarella, pepperoni</p>
+          <p class="price">$4.50 <span>/ slice</span></p>
+          <div class="stepper">
+            <button class="step minus" type="button" aria-label="Remove a pepperoni slice" disabled>&minus;</button>
+            <span class="count" aria-hidden="true"><span class="count-num">0</span></span>
+            <button class="step plus" type="button" aria-label="Add a pepperoni slice"><span class="plus-ic" aria-hidden="true">+</span><span class="plus-label">Add</span></button>
+          </div>
+          <div class="subtotal"><span></span></div>
+        </div>
+      </article>
     </div>
-    <div class="total" id="total-price">$0.00</div>
+
+    <section class="pickup deal" aria-labelledby="pickup-title">
+      <h2 id="pickup-title">Choose your pickup time</h2>
+      <p>Pick a time that works for your campus schedule.</p>
+      <div class="chips" id="chips" role="radiogroup" aria-labelledby="pickup-title"><span class="glider" aria-hidden="true"></span></div>
+      <p class="pickup-note">Hot and ready at Cafeteria C at <b id="pickup-time">12:35 PM</b>.</p>
+    </section>
+
+    <footer class="foot deal">Concept prototype · Bellevue College Cafeteria C<br><span class="credit">Photos: <a href="https://unsplash.com/@mihailovart_pht" target="_blank" rel="noopener">Artem Mihailov</a> and <a href="https://unsplash.com/@husien_bisky1" target="_blank" rel="noopener">Husien Bisky</a> on Unsplash</span></footer>
+  </main>
+</div>
+
+<div class="cartbar-wrap" id="cartbar-wrap">
+  <button class="cartbar" id="cartbar" type="button" data-review>
+    <svg id="mini-pie" class="pie mini" viewBox="-125 -125 250 250" aria-hidden="true"></svg>
+    <span class="cart-copy">
+      <span class="cart-title"><span data-title>Review order</span><span class="pill" data-count hidden>0</span></span>
+      <span class="cart-meta" data-meta>Add a slice to start</span>
+    </span>
+    <span class="cart-total" data-total>$0.00</span>
+  </button>
+</div>
+
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Review your order</h2>
+      <button class="close" id="sheet-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="sheet-body"></div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this)closeReview()">
-  <div class="modal">
-    <div class="modal-head"><h2 id="modal-title">Review your order</h2><button class="close" aria-label="Close" onclick="closeReview()">×</button></div>
-    <div id="review-content"></div>
-  </div>
-</div>
+<div id="fly-layer" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<p id="live" class="sr-only" aria-live="polite"></p>
 
 <script>
-const menu={cheese:{name:"Cheese",price:4.00},pepperoni:{name:"Pepperoni",price:4.50}};
-const quantities={cheese:0,pepperoni:0};
-const money=n=>"$"+n.toFixed(2);
-function changeQty(item,amount){
-  quantities[item]=Math.max(0,quantities[item]+amount);
-  const n=quantities[item];
-  document.getElementById(item+"-count").textContent=n;
-  document.getElementById(item+"-qty").hidden=n===0;
-  document.getElementById(item+"-add").hidden=n>0;
-  updateSummary();
-}
-function updateSummary(){
-  const count=quantities.cheese+quantities.pepperoni;
-  const total=quantities.cheese*menu.cheese.price+quantities.pepperoni*menu.pepperoni.price;
-  document.getElementById("total-count").textContent=count;
-  document.getElementById("total-price").textContent=money(total);
-}
-function openReview(){
-  const count=quantities.cheese+quantities.pepperoni;
-  const modal=document.getElementById("modal");
-  const content=document.getElementById("review-content");
-  if(!count){
-    content.innerHTML='<div class="empty">Your order is empty. Add a slice to get started.</div>';
-  }else{
-    let rows="";
-    for(const key of Object.keys(menu)){
-      if(quantities[key]) rows+=`<div class="order-line"><span>${quantities[key]} × ${menu[key].name}</span><strong>${money(quantities[key]*menu[key].price)}</strong></div>`;
+(() => {
+  'use strict';
+
+  /* ================= pure logic (checkable from the console as PizzaLogic) ================= */
+  const MENU = {
+    cheese:    { name: 'Cheese',    price: 4.0, desc: 'Tomato sauce, mozzarella' },
+    pepperoni: { name: 'Pepperoni', price: 4.5, desc: 'Tomato sauce, mozzarella, pepperoni' },
+  };
+  const TIMES = ['12:35 PM', '12:45 PM', '12:55 PM', '1:05 PM', '1:15 PM'];
+  const Logic = {
+    MENU, TIMES,
+    money: (n) => '$' + n.toFixed(2),
+    totals(q) {
+      let count = 0, total = 0;
+      for (const k of Object.keys(MENU)) { count += q[k] || 0; total += (q[k] || 0) * MENU[k].price; }
+      return { count, total: Math.round(total * 100) / 100 };
+    },
+    trackerSlots: (count) => ({ filled: Math.min(count, 8), overflow: Math.max(0, count - 8) }),
+    pickupDate(label, now) {
+      const m = /^(\d{1,2}):(\d{2})\s*([AP]M)$/i.exec(String(label).trim());
+      if (!m) return null;
+      let h = Number(m[1]) % 12;
+      if (m[3].toUpperCase() === 'PM') h += 12;
+      const d = new Date(now.getTime());
+      d.setHours(h, Number(m[2]), 0, 0);
+      return d;
+    },
+    countdownText(label, now) {
+      const at = Logic.pickupDate(label, now);
+      if (!at) return `Ready at ${label}`;
+      const mins = Math.ceil((at - now) / 60000);
+      if (mins <= 0) return `Ready at ${label}`;
+      if (mins < 60) return `Ready in ${mins} min`;
+      const h = Math.floor(mins / 60), m = mins % 60;
+      return `Ready in ${h} hr${m ? ` ${m} min` : ''}`;
+    },
+    escapeHtml: (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
+    orderNumber: () => 'C-' + (100 + Math.floor(Math.random() * 900)),
+  };
+  window.PizzaLogic = Logic;
+
+  /* ================= setup ================= */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calm(=|&|$)/.test(location.search);
+  root.classList.toggle('calm', calm);
+  const SPRING = 'linear(0, 0.08 4%, 0.3 9%, 0.62 15%, 0.88 21%, 1.04 27%, 1.1 32%, 1.09 37%, 1.04 43%, 0.995 50%, 0.98 56%, 0.99 63%, 1.003 72%, 1.004 80%, 1)';
+  const OUT = 'cubic-bezier(.2,.8,.2,1)';
+  const SPIN_MS = 120000;
+  const money = Logic.money;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const anim = (el, kf, opts) => (calm || !el || !el.animate) ? null : el.animate(kf, opts);
+  const announce = (msg) => { $('#live').textContent = msg; };
+
+  const state = { q: { cheese: 0, pepperoni: 0 }, slices: [], time: 0, inFlight: 0, introDone: false, mode: 'review' };
+
+  /* ================= pies (hero tray + mini tracker) ================= */
+  const NS = 'http://www.w3.org/2000/svg';
+  const IMG = { cheese: 'img/cheese.webp', pepperoni: 'img/pepperoni.webp' };
+  const SLOT_D = 'M0 0 L-38.27 -92.39 A100 100 0 0 1 38.27 -92.39 Z';
+  const svgEl = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  function buildPie(svg, mini) {
+    const spin = svgEl('g', { class: 'spin' }, svg);
+    svgEl('circle', { class: 'tray', r: 114 }, spin);
+    svgEl('circle', { class: 'tray-inner', r: 104 }, spin);
+    const wedges = [];
+    for (let i = 0; i < 8; i++) {
+      const g = svgEl('g', { transform: `rotate(${i * 45})` }, spin);
+      const slot = svgEl('path', { class: 'slot', d: SLOT_D }, g);
+      const fill = svgEl('g', { class: 'wfill' }, g);
+      const clip = svgEl('g', { 'clip-path': 'url(#wedge-clip)' }, fill);
+      // Counter-rotate the photo so wedge i shows its own part of the real pizza.
+      const img = svgEl('image', { href: IMG.cheese, x: -100, y: -100, width: 200, height: 200, transform: `rotate(${-i * 45})` }, clip);
+      fill.style.opacity = '0';
+      wedges.push({ i, slot, fill, img, type: null });
     }
-    const total=quantities.cheese*4+quantities.pepperoni*4.5;
-    content.innerHTML=`<div class="order-lines">${rows}<div class="order-line"><span>Pickup · ${document.getElementById("pickup-time").value}</span><strong>Cafeteria C</strong></div></div><div class="order-total"><span>Total</span><span>${money(total)}</span></div><div class="field"><label for="customer-name">Name for pickup</label><input id="customer-name" placeholder="Enter your name" autocomplete="name"></div><div class="field"><label for="customer-email">Email (optional)</label><input id="customer-email" type="email" placeholder="you@example.com" autocomplete="email"></div><button class="confirm" id="confirm-btn" onclick="confirmOrder()">Confirm demo order</button><p style="font-size:12px;color:#737d87;text-align:center;margin:10px 0 0">Demo only — no payment will be taken and no real order is sent.</p>`;
+    const badge = svgEl('g', { transform: mini ? 'translate(80 -80)' : 'translate(88 -88)' }, svg);
+    const badgeIn = svgEl('g', { class: 'badge-in' }, badge);
+    svgEl('circle', { r: mini ? 48 : 26 }, badgeIn);
+    const badgeText = svgEl('text', { 'text-anchor': 'middle', dy: mini ? '19' : '8', 'font-size': mini ? '56' : '24' }, badgeIn);
+    badgeIn.style.opacity = '0';
+    return { svg, spin, wedges, badgeIn, badgeText, overflow: 0, spinAnim: null };
   }
-  modal.classList.add("open");
-}
-function closeReview(){document.getElementById("modal").classList.remove("open")}
-function confirmOrder(){
-  const name=document.getElementById("customer-name").value.trim();
-  if(!name){document.getElementById("customer-name").focus();document.getElementById("customer-name").style.borderColor="#c33";return}
-  const count=quantities.cheese+quantities.pepperoni;
-  const total=quantities.cheese*4+quantities.pepperoni*4.5;
-  const pickup=document.getElementById("pickup-time").value;
-  document.getElementById("review-content").innerHTML=`<div class="success"><div class="check">✓</div><h2>Order confirmed, ${escapeHtml(name)}!</h2><p>Your demo order for <strong>${count} slice${count===1?"":"s"}</strong> has been placed.</p><p><strong>Pickup:</strong> ${pickup}<br><strong>Location:</strong> Cafeteria C<br><strong>Total:</strong> ${money(total)}</p><button class="confirm" onclick="finishOrder()">Done</button></div>`;
-}
-function finishOrder(){
-  quantities.cheese=0;quantities.pepperoni=0;
-  for(const key of Object.keys(menu)){
-    document.getElementById(key+"-count").textContent="0";
-    document.getElementById(key+"-qty").hidden=true;
-    document.getElementById(key+"-add").hidden=false;
+  const heroPie = buildPie($('#hero-pie'), false);
+  const miniPie = buildPie($('#mini-pie'), true);
+  const pies = [heroPie, miniPie];
+
+  function setWedge(w, type, delay) {
+    if (w.type === type) return;
+    const prev = w.type;
+    w.type = type;
+    if (type) w.img.setAttribute('href', IMG[type]);
+    w.fill.style.opacity = type ? '1' : '0';
+    if (calm) return;
+    if (!prev && type) {
+      w.fill.animate([
+        { opacity: 0, transform: 'translate(0px,-62px) scale(.55) rotate(-10deg)' },
+        { opacity: 1, transform: 'translate(0px,3px) scale(1.05) rotate(0deg)', offset: 0.7 },
+        { opacity: 1, transform: 'translate(0px,0px) scale(1) rotate(0deg)' },
+      ], { duration: 520, delay: delay || 0, easing: OUT, fill: 'backwards' });
+    } else if (prev && !type) {
+      w.fill.animate([
+        { opacity: 1, transform: 'translate(0px,0px) scale(1) rotate(0deg)' },
+        { opacity: 0, transform: 'translate(0px,-52px) scale(.6) rotate(12deg)' },
+      ], { duration: 380, delay: delay || 0, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'backwards' });
+    } else {
+      w.fill.animate([{ transform: 'scale(1)' }, { transform: 'scale(.82)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: 360, easing: OUT });
+    }
   }
-  updateSummary();closeReview();
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReview()});
+  function setBadge(pie, extra) {
+    if (extra === pie.overflow) return;
+    const was = pie.overflow;
+    pie.overflow = extra;
+    if (extra > 0) pie.badgeText.textContent = '+' + extra;
+    pie.badgeIn.style.opacity = extra > 0 ? '1' : '0';
+    if (extra > 0) anim(pie.badgeIn, [{ transform: 'scale(.4)' }, { transform: 'scale(1.2)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 420, easing: OUT });
+    else if (was > 0) anim(pie.badgeIn, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.3)' }], { duration: 250 });
+  }
+  const shownCount = () => Math.max(0, state.slices.length - state.inFlight);
+  function renderPies(stagger) {
+    if (!state.introDone) return;
+    const n = shownCount();
+    for (const pie of pies) {
+      pie.wedges.forEach((w, i) => setWedge(w, i < n ? state.slices[i] : null, stagger ? (7 - i) * stagger : 0));
+      setBadge(pie, Math.max(0, n - 8));
+    }
+    renderCaption(n);
+  }
+  function renderCaption(n) {
+    const el = $('#pie-caption');
+    const text = n === 0 ? 'Add slices and watch your pie fill up.'
+      : n < 8 ? `${plural(n, 'slice')} on your pie so far.`
+      : n === 8 ? "That's a whole pie."
+      : `A whole pie, plus ${n - 8}.`;
+    if (el.textContent === text) return;
+    el.textContent = text;
+    anim(el, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: OUT });
+  }
+  function spinAngle(pie) {
+    const t = pie.spinAnim && pie.spinAnim.currentTime;
+    return t ? (t % SPIN_MS) / SPIN_MS * 360 : 0;
+  }
+  function pieInView(pie) {
+    const r = pie.svg.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 80 && r.top < innerHeight - 150;
+  }
+  function bumpPie(pie) {
+    if (pie === heroPie) anim(heroPie.svg, [{ transform: 'scale(1)' }, { transform: 'scale(1.045)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 420, easing: OUT });
+    else anim($('#cartbar'), [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-7px) scale(1.025)', offset: 0.35 }, { transform: 'translateY(0) scale(1)' }], { duration: 480, easing: OUT });
+  }
+
+  /* ================= flying slice ================= */
+  const flyLayer = $('#fly-layer');
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  function flySlice(card, index) {
+    if (calm || !state.introDone || state.inFlight >= 6) return false;
+    const pie = pieInView(heroPie) ? heroPie : miniPie;
+    const pr = pie.svg.getBoundingClientRect();
+    if (!pr.width) return false;
+    const art = card.querySelector('.art svg');
+    const from = art.getBoundingClientRect();
+    const unit = pr.width / 250;
+    const cx0 = pr.left + pr.width / 2, cy0 = pr.top + pr.height / 2;
+    let tx, ty, rot = 0, endH;
+    if (index < 8) {
+      rot = index * 45 + spinAngle(pie);
+      // Card art viewBox is "-40 -102 80 104": its centre sits 50 units out along the wedge axis.
+      const th = rot * Math.PI / 180, dist = 50 * unit;
+      tx = cx0 + dist * Math.sin(th);
+      ty = cy0 - dist * Math.cos(th);
+      endH = 104 * unit;
+      rot = ((rot % 360) + 540) % 360 - 180;
+    } else {
+      const b = pie.badgeIn.getBoundingClientRect();
+      tx = b.left + b.width / 2; ty = b.top + b.height / 2;
+      endH = Math.max(12, b.height * 0.8);
+    }
+    const fly = document.createElement('div');
+    fly.className = 'flyer';
+    fly.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
+    fly.appendChild(art.cloneNode(true));
+    flyLayer.appendChild(fly);
+    const dx = tx - (from.left + from.width / 2), dy = ty - (from.top + from.height / 2);
+    const s = endH / from.height;
+    const ctrlX = dx * 0.5, ctrlY = Math.min(0, dy) - Math.max(120, Math.abs(dx) * 0.35);
+    const frames = [];
+    const N = 18;
+    for (let k = 0; k <= N; k++) {
+      const t = k / N, e = easeInOut(t), u = 1 - e;
+      const x = 2 * u * e * ctrlX + e * e * dx;
+      const y = 2 * u * e * ctrlY + e * e * dy;
+      const sc = 1 + (s - 1) * e + Math.sin(Math.PI * e) * 0.15;
+      const r = rot * e - Math.sin(Math.PI * e) * 25;
+      frames.push({ transform: `translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`, opacity: index < 8 ? 1 : 1 - e * 0.6, offset: t });
+    }
+    state.inFlight++;
+    const a = fly.animate(frames, { duration: 760, easing: 'linear', fill: 'forwards' });
+    a.onfinish = () => {
+      fly.remove();
+      state.inFlight = Math.max(0, state.inFlight - 1);
+      renderPies();
+      bumpPie(pie);
+    };
+    return true;
+  }
+
+  /* ================= totals ================= */
+  let shownTotal = 0, countRaf = 0;
+  function countTo(target) {
+    const els = $$('[data-total]');
+    cancelAnimationFrame(countRaf);
+    if (calm) { shownTotal = target; els.forEach((e) => { e.textContent = money(target); }); return; }
+    const from = shownTotal, t0 = performance.now(), dur = 480;
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      shownTotal = p === 1 ? target : from + (target - from) * e;
+      els.forEach((el) => { el.textContent = money(shownTotal); });
+      if (p < 1) countRaf = requestAnimationFrame(step);
+    };
+    countRaf = requestAnimationFrame(step);
+  }
+  function updateSummary() {
+    const { count, total } = Logic.totals(state.q);
+    countTo(total);
+    $$('[data-meta]').forEach((el) => { el.textContent = count ? `${plural(count, 'slice')}, pickup at ${TIMES[state.time]}` : 'Add a slice to start'; });
+    $$('[data-count]').forEach((el) => { el.textContent = count; el.hidden = !count; });
+    $('#cartbar').setAttribute('aria-label', count ? `Review order: ${plural(count, 'slice')}, ${money(total)}` : 'Review order: empty');
+  }
+
+  /* ================= menu cards ================= */
+  const cards = {};
+  function flipNumber(el, get, dir) {
+    if (calm) { el.textContent = get(); return; }
+    const up = dir > 0 ? -1 : 1;
+    const out = el.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: `translateY(${up * 70}%)`, opacity: 0 }], { duration: 110, easing: 'ease-in', fill: 'forwards' });
+    out.onfinish = () => {
+      el.textContent = get();
+      out.cancel();
+      el.animate([{ transform: `translateY(${-up * 70}%)`, opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 300, easing: SPRING });
+    };
+  }
+  function updateCard(key, delta) {
+    const card = cards[key], n = state.q[key];
+    card.querySelector('.stepper').classList.toggle('has-qty', n > 0);
+    card.classList.toggle('in-order', n > 0);
+    const minus = card.querySelector('.minus');
+    const hadFocus = document.activeElement === minus;
+    minus.disabled = n === 0;
+    if (hadFocus && n === 0) card.querySelector('.plus').focus();
+    card.querySelector('.plus').setAttribute('aria-label', `Add a ${MENU[key].name.toLowerCase()} slice${n ? ` (${n} in order)` : ''}`);
+    flipNumber(card.querySelector('.count-num'), () => state.q[key], delta);
+    if (n > 0) card.querySelector('.subtotal > span').textContent = `${n} in your order (${money(n * MENU[key].price)})`;
+  }
+  function changeQty(key, delta) {
+    if (delta < 0 && state.q[key] === 0) return;
+    state.q[key] += delta;
+    if (delta > 0) state.slices.push(key);
+    else { const i = state.slices.lastIndexOf(key); if (i > -1) state.slices.splice(i, 1); }
+    updateCard(key, delta);
+    updateSummary();
+    const { count, total } = Logic.totals(state.q);
+    announce(`${delta > 0 ? 'Added' : 'Removed'} a ${MENU[key].name.toLowerCase()} slice. ${plural(count, 'slice')}, ${money(total)}.`);
+    if (delta > 0) {
+      const card = cards[key];
+      anim(card.querySelector('.art-inner'), [{ transform: 'scale(1)' }, { transform: 'scale(.86) rotate(-4deg)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 420, easing: OUT });
+      if (!flySlice(card, state.slices.length - 1)) { renderPies(); bumpPie(pieInView(heroPie) ? heroPie : miniPie); }
+    } else {
+      renderPies();
+    }
+  }
+  const canTilt = !calm && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  $$('.item').forEach((card) => {
+    const key = card.dataset.key;
+    cards[key] = card;
+    card.querySelector('.plus').addEventListener('click', () => changeQty(key, 1));
+    card.querySelector('.minus').addEventListener('click', () => changeQty(key, -1));
+    if (!canTilt) return;
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('tilting');
+      card.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--px', (px * 14).toFixed(1) + 'px');
+      card.style.setProperty('--py', (py * 10).toFixed(1) + 'px');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('tilting');
+      card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--px', '0px'); card.style.setProperty('--py', '0px');
+    });
+  });
+
+  /* ================= pickup chips ================= */
+  const chipsWrap = $('#chips'), glider = $('.glider', chipsWrap);
+  const chips = TIMES.map((t, i) => {
+    const [hm, ap] = t.split(' ');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(i === 0));
+    b.setAttribute('aria-label', t);
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.innerHTML = `<span class="t">${hm}</span><span class="ap">${ap}</span>`;
+    b.addEventListener('click', () => selectTime(i));
+    chipsWrap.appendChild(b);
+    return b;
+  });
+  function placeGlider(instant) {
+    const c = chips[state.time];
+    if (instant) glider.classList.add('instant');
+    glider.style.width = c.offsetWidth + 'px';
+    glider.style.transform = `translateX(${c.offsetLeft}px)`;
+    if (instant) { void glider.offsetWidth; glider.classList.remove('instant'); }
+  }
+  function selectTime(i, focus) {
+    const changed = i !== state.time;
+    state.time = i;
+    chips.forEach((c, k) => { c.setAttribute('aria-checked', String(k === i)); c.tabIndex = k === i ? 0 : -1; });
+    placeGlider(false);
+    if (focus) chips[i].focus();
+    anim(chips[i].querySelector('.t'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)', offset: 0.4 }, { transform: 'translateY(0)' }], { duration: 400, easing: OUT });
+    if (!changed) return;
+    const note = $('#pickup-time');
+    note.textContent = TIMES[i];
+    anim(note, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: SPRING });
+    updateSummary();
+  }
+  chipsWrap.addEventListener('keydown', (e) => {
+    const n = TIMES.length;
+    let i = state.time;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (i + 1) % n;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i = (i - 1 + n) % n;
+    else if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = n - 1;
+    else return;
+    e.preventDefault();
+    selectTime(i, true);
+  });
+  addEventListener('resize', () => placeGlider(true));
+
+  /* ================= review sheet ================= */
+  const backdrop = $('#backdrop'), sheet = $('#sheet'), body = $('#sheet-body'), sheetTitle = $('#sheet-title');
+  const app = $('#app'), cartWrap = $('#cartbar-wrap');
+  let lastFocus = null, countdownTimer = 0;
+
+  function openReview() {
+    lastFocus = document.activeElement;
+    state.mode = 'review';
+    renderReview();
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    app.inert = true; cartWrap.inert = true;
+    setTimeout(() => $('#sheet-close').focus({ preventScroll: true }), 60);
+  }
+  function hideSheet() {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    app.inert = false; cartWrap.inert = false;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+  function closeReview() {
+    if (!backdrop.classList.contains('open') || state.mode === 'sending') return;
+    if (state.mode === 'success') { finishOrder(); return; }
+    hideSheet();
+  }
+  function revealChildren() {
+    $$('.reveal', body).forEach((el, i) => anim(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 160 + i * 55, easing: OUT, fill: 'backwards' }));
+  }
+  function sliceIcon(k) {
+    return `<span class="line-art${k === 'pepperoni' ? ' pep' : ''}"><svg viewBox="-40 -102 80 104" aria-hidden="true"><use href="#slice-${k}"/></svg></span>`;
+  }
+  function renderReview() {
+    const { count, total } = Logic.totals(state.q);
+    sheetTitle.textContent = 'Review your order';
+    if (!count) {
+      body.innerHTML = `<div class="empty reveal">
+          <svg viewBox="-125 -125 250 250" aria-hidden="true"><circle r="114" fill="#eef3f8" stroke="#d7dce2" stroke-width="3"/><g stroke="#c4cfdb" stroke-width="3" stroke-dasharray="7 7"><path d="M0 -100V100M-100 0H100M-70.7 -70.7L70.7 70.7M70.7 -70.7L-70.7 70.7"/></g></svg>
+          <p>Your order is empty. Add a slice to get started.</p>
+          <button class="btn-primary" type="button" id="empty-back">Back to the menu</button>
+        </div>`;
+      $('#empty-back').addEventListener('click', hideSheet);
+    } else {
+      const rows = Object.keys(MENU).filter((k) => state.q[k]).map((k) =>
+        `<div class="line reveal">${sliceIcon(k)}<span class="line-name">${state.q[k]} × ${MENU[k].name}</span><strong>${money(state.q[k] * MENU[k].price)}</strong></div>`).join('');
+      body.innerHTML = `
+        <div class="lines">${rows}
+          <div class="line reveal"><span class="line-art when"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="line-name">Pickup at ${TIMES[state.time]}</span><strong>Cafeteria C</strong></div>
+        </div>
+        <div class="order-total reveal"><span>Total</span><span>${money(total)}</span></div>
+        <div class="field reveal">
+          <label for="customer-name">Name for pickup</label>
+          <input id="customer-name" placeholder="Enter your name" autocomplete="name" aria-describedby="name-error">
+          <p class="field-error" id="name-error" hidden>Enter a name so the cafeteria knows whose order it is.</p>
+        </div>
+        <div class="field reveal">
+          <label for="customer-email">Email (optional)</label>
+          <input id="customer-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <button class="btn-primary reveal" type="button" id="confirm-btn"><span class="bar"></span><span class="label">Confirm demo order</span></button>
+        <p class="fineprint reveal">Demo only — no payment will be taken and no real order is sent.</p>`;
+      const input = $('#customer-name');
+      input.addEventListener('input', () => {
+        input.classList.remove('invalid');
+        input.removeAttribute('aria-invalid');
+        $('#name-error').hidden = true;
+      });
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmOrder(); });
+      $('#confirm-btn').addEventListener('click', confirmOrder);
+    }
+    revealChildren();
+  }
+  function confirmOrder() {
+    if (state.mode !== 'review') return;
+    const input = $('#customer-name');
+    const name = input.value.trim();
+    if (!name) {
+      input.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
+      $('#name-error').hidden = false;
+      input.focus();
+      anim(input.parentElement, [{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 440, easing: 'ease-out' });
+      return;
+    }
+    state.mode = 'sending';
+    const btn = $('#confirm-btn');
+    btn.disabled = true;
+    btn.classList.add('sending');
+    btn.querySelector('.label').textContent = 'Sending to the kitchen…';
+    $$('input', body).forEach((i) => { i.disabled = true; });
+    setTimeout(() => showSuccess(name), calm ? 300 : 1400);
+  }
+  function showSuccess(name) {
+    state.mode = 'success';
+    const { count, total } = Logic.totals(state.q);
+    const time = TIMES[state.time];
+    const safe = Logic.escapeHtml(name);
+    sheetTitle.textContent = 'Pickup ticket';
+    const rows = Object.keys(MENU).filter((k) => state.q[k]).map((k) =>
+      `<div class="t-row"><span>${state.q[k]} × ${MENU[k].name}</span><span>${money(state.q[k] * MENU[k].price)}</span></div>`).join('');
+    body.innerHTML = `<div class="success">
+        <svg class="check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l8.5 8.5L45.5 23"/></svg>
+        <h3 class="success-title">Order confirmed, ${safe}!</h3>
+        <p class="success-sub">Your demo order for ${plural(count, 'slice')} has been placed.</p>
+        <div class="printer">
+          <div class="printer-slot"></div>
+          <div class="ticket-clip"><div class="ticket">
+            <div class="t-head"><span>Cafeteria C</span><span>${Logic.orderNumber()}</span></div>
+            <div class="t-sub">Bellevue College campus dining</div>
+            <div class="t-rule"></div>
+            ${rows}
+            <div class="t-rule"></div>
+            <div class="t-row t-total"><span>Total</span><span>${money(total)}</span></div>
+            <div class="t-row"><span>Pickup</span><span>${time}</span></div>
+            <div class="t-row"><span>Name</span><span class="t-name">${safe}</span></div>
+            <div class="t-rule"></div>
+            <div class="t-count" id="ticket-countdown">${Logic.countdownText(time, new Date())}</div>
+            <div class="t-foot">Demo order. Nothing was charged.</div>
+          </div></div>
+        </div>
+        <button class="btn-primary" type="button" id="done-btn">Done</button>
+      </div>`;
+    $('#done-btn').addEventListener('click', finishOrder);
+    $('#sheet-close').focus({ preventScroll: true });
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+      const el = $('#ticket-countdown');
+      if (el) el.textContent = Logic.countdownText(time, new Date());
+    }, 30000);
+    announce(`Order confirmed for ${name}. ${Logic.countdownText(time, new Date())} at Cafeteria C.`);
+    if (!calm) requestAnimationFrame(() => {
+      const r = $('.check', body).getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+    });
+  }
+  function finishOrder() {
+    clearInterval(countdownTimer);
+    state.mode = 'review';
+    for (const k of Object.keys(MENU)) {
+      const had = state.q[k];
+      state.q[k] = 0;
+      if (had) updateCard(k, -1);
+    }
+    state.slices = [];
+    updateSummary();
+    hideSheet();
+    setTimeout(() => renderPies(45), calm ? 0 : 280);
+    announce('Order cleared. Ready for a new order.');
+  }
+  $$('[data-review]').forEach((b) => b.addEventListener('click', openReview));
+  $('#sheet-close').addEventListener('click', closeReview);
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeReview(); });
+  document.addEventListener('keydown', (e) => {
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeReview(); return; }
+    if (e.key !== 'Tab') return;
+    const f = $$('button:not([disabled]), input:not([disabled])', sheet).filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ================= toppings (shared by confetti + ambient) ================= */
+  function drawTopping(ctx, kind, x, y, r, rot, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    if (kind === 'pep') {
+      ctx.fillStyle = '#c3331f';
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(120,20,10,.55)';
+      for (const [a, b, s] of [[-0.35, -0.2, 0.16], [0.3, 0.1, 0.13], [-0.05, 0.4, 0.12]]) { ctx.beginPath(); ctx.arc(a * r, b * r, s * r, 0, Math.PI * 2); ctx.fill(); }
+    } else if (kind === 'basil') {
+      ctx.fillStyle = '#3d8b4f';
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.15, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+    } else if (kind === 'cheese') {
+      ctx.fillStyle = '#f6c94c';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-r * 0.9, -r * 0.35, r * 1.8, r * 0.7, r * 0.3); else ctx.rect(-r * 0.9, -r * 0.35, r * 1.8, r * 0.7);
+      ctx.fill();
+    } else if (kind === 'olive') {
+      ctx.strokeStyle = '#2c2f33'; ctx.lineWidth = r * 0.45;
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      ctx.fillStyle = '#064b87';
+      ctx.fillRect(-r * 0.8, -r * 0.22, r * 1.6, r * 0.44);
+    }
+    ctx.restore();
+  }
+
+  /* ================= confetti burst ================= */
+  let confettiRaf = 0;
+  function burst(x, y) {
+    const c = $('#confetti'), ctx = c.getContext('2d');
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const kinds = ['pep', 'pep', 'pep', 'basil', 'basil', 'cheese', 'cheese', 'navy'];
+    const parts = Array.from({ length: 84 }, () => {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.35;
+      const sp = 6 + Math.random() * 10;
+      return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 5 + Math.random() * 6, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, kind: kinds[(Math.random() * kinds.length) | 0], life: 0, max: 110 + Math.random() * 60 };
+    });
+    cancelAnimationFrame(confettiRaf);
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(2.5, Math.max(0, (now - last) / 16.67));
+      last = now;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      let alive = 0;
+      for (const p of parts) {
+        p.life += dt;
+        if (p.life > p.max) continue;
+        alive++;
+        p.vy += 0.32 * dt;
+        p.vx *= Math.pow(0.985, dt); p.vy *= Math.pow(0.985, dt);
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        drawTopping(ctx, p.kind, p.x, p.y, p.r, p.rot, Math.min(1, (p.max - p.life) / 30));
+      }
+      if (alive) confettiRaf = requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    };
+    confettiRaf = requestAnimationFrame(tick);
+  }
+
+  /* ================= ambient drifting toppings ================= */
+  function startAmbient() {
+    const c = $('#ambient'), ctx = c.getContext('2d');
+    const kinds = ['pep', 'basil', 'cheese', 'olive', 'pep', 'basil'];
+    const ptr = { x: -9999, y: -9999 };
+    let W = 0, H = 0, parts = [];
+    function resize() {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = innerWidth; H = innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function seed() {
+      const n = Math.round(Math.min(22, Math.max(10, (W * H) / 70000)));
+      parts = Array.from({ length: n }, (_, i) => ({
+        x: Math.random() * W, y: Math.random() * H, r: 7 + Math.random() * 10, kind: kinds[i % kinds.length],
+        vx: 0, vy: 0, drift: 0.15 + Math.random() * 0.25, rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.01, vr: 0,
+        ph: Math.random() * 6.28, a: 0.18 + Math.random() * 0.14,
+      }));
+    }
+    function draw(t, dt) {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        if (!calm) {
+          const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+          if (d2 < 22500 && d2 > 1) {
+            const d = Math.sqrt(d2), f = (1 - d / 150) * 0.9;
+            p.vx += (dx / d) * f * dt; p.vy += (dy / d) * f * dt; p.vr += (dx > 0 ? 1 : -1) * f * 0.004;
+          }
+          p.vx *= Math.pow(0.92, dt); p.vy *= Math.pow(0.92, dt); p.vr *= Math.pow(0.97, dt);
+          p.x += (p.vx + Math.sin(t * 0.0005 + p.ph) * 0.25) * dt;
+          p.y += (p.vy - p.drift) * dt;
+          p.rot += (p.spin + p.vr) * dt;
+          if (p.y < -30) { p.y = H + 30; p.x = Math.random() * W; }
+          if (p.y > H + 40) p.y = -30;
+          if (p.x < -40) p.x = W + 30;
+          if (p.x > W + 40) p.x = -30;
+        }
+        drawTopping(ctx, p.kind, p.x, p.y, p.r, p.rot, p.a);
+      }
+    }
+    resize(); seed();
+    addEventListener('resize', () => { resize(); seed(); if (calm) draw(0, 0); });
+    if (calm) { draw(0, 0); return; }
+    addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', () => { ptr.x = -9999; ptr.y = -9999; });
+    let last = performance.now(), raf = 0;
+    const loop = (now) => {
+      const dt = Math.min(3, Math.max(0, (now - last) / 16.67));
+      last = now;
+      draw(now, dt);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    });
+  }
+
+  /* ================= opening sequence ================= */
+  function startSpin() {
+    if (calm) return;
+    heroPie.spinAnim = heroPie.spin.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: SPIN_MS, iterations: Infinity });
+  }
+  function finishIntro() {
+    heroPie.wedges.forEach((w) => {
+      w.fill.style.opacity = '0';
+      w.fill.getAnimations().forEach((a) => a.cancel());
+      w.type = null;
+    });
+    state.introDone = true;
+    renderPies();
+    startSpin();
+  }
+  function intro() {
+    if (calm) { finishIntro(); return; }
+    $$('.hl-line > span').forEach((s, i) => s.animate([{ transform: 'translateY(108%)' }, { transform: 'translateY(0)' }], { duration: 900, delay: 150 + i * 110, easing: SPRING, fill: 'backwards' }));
+    $$('.intro-fade').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 60 + i * 260, easing: OUT, fill: 'backwards' }));
+    $$('.deal').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateX(70px) rotate(4deg)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: 450 + i * 120, easing: SPRING, fill: 'backwards' }));
+    heroPie.wedges.forEach((w, i) => {
+      w.img.setAttribute('href', i % 2 ? IMG.cheese : IMG.pepperoni);
+      w.fill.style.opacity = '1';
+    });
+    heroPie.svg.animate([{ opacity: 0, transform: 'scale(.25) rotate(-220deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], { duration: 1300, delay: 250, easing: SPRING, fill: 'backwards' });
+    const popAt = 1750;
+    heroPie.wedges.forEach((w, i) => w.fill.animate([
+      { transform: 'translate(0px,0px) scale(1) rotate(0deg)', opacity: 1 },
+      { transform: 'translate(0px,-14px) scale(1.03) rotate(0deg)', opacity: 1, offset: 0.3 },
+      { transform: 'translate(0px,-115px) scale(.7) rotate(18deg)', opacity: 0 },
+    ], { duration: 650, delay: popAt + i * 70, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }));
+    $$('.slot', heroPie.svg).forEach((s, i) => s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: popAt + 150 + i * 70, fill: 'backwards' }));
+    anim($('#pie-caption'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: popAt + 600, fill: 'backwards' });
+    setTimeout(finishIntro, popAt + 7 * 70 + 700);
+  }
+
+  /* ================= go ================= */
+  placeGlider(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeGlider(true));
+  updateSummary();
+  intro();
+  startAmbient();
+})();
 </script>
 </body>
 </html>
